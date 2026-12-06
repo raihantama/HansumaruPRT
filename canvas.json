@@ -1,0 +1,18 @@
+{
+  "artboards": [
+    {
+      "file": "Hansumaru.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 2900,
+      "title": "Beranda",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "launch": {
+    "view": "focused",
+    "file": "Hansumaru.dc.html"
+  }
+}
