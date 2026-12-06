@@ -16,6 +16,151 @@
 		margin: 0;
 	}
 
+	.site-shell {
+		width: 100%;
+		max-height: var(--root-max);
+		overflow: clip;
+		background: #FFF8EE;
+		color: #14121F;
+		font-family: 'M PLUS Rounded 1c', system-ui, sans-serif;
+		font-size: 17px;
+		line-height: 1.6;
+	}
+
+	.splash {
+		--hp: running;
+		position: fixed;
+		inset: 0;
+		z-index: 100;
+		visibility: var(--splash-vis);
+		transition: visibility 0s linear 1.25s;
+	}
+
+	.splash-door {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 50%;
+		background-color: #14121F;
+		transition: transform 1.05s cubic-bezier(.76, 0, .24, 1) .15s;
+	}
+
+	.splash-door-left {
+		left: 0;
+		border-right: 6px solid #F44343;
+		transform: translateX(var(--door-left));
+	}
+
+	.splash-door-right {
+		right: 0;
+		border-left: 6px solid #F44343;
+		transform: translateX(var(--door-right));
+	}
+
+	.splash-content {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 22px;
+		padding: 24px;
+		text-align: center;
+		color: #FFF8EE;
+		opacity: var(--intro-opacity);
+		transform: scale(var(--intro-scale));
+		transition: opacity .5s ease, transform .7s cubic-bezier(.5, 0, .8, .3);
+	}
+
+	.enter-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 14px;
+		min-height: 60px;
+		padding: 12px 32px;
+		background: var(--ac);
+		color: #14121F;
+		border: 4px solid #FFF8EE;
+		box-shadow: 6px 6px 0 #FFF8EE;
+		font-family: 'Dela Gothic One', 'Arial Black', sans-serif;
+		font-size: 22px;
+		cursor: pointer;
+	}
+
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		border-bottom: 4px solid #14121F;
+		background: #FFF8EE;
+		box-shadow: 0 4px 12px rgba(20, 18, 31, .06);
+	}
+
+	.site-header-inner {
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 16px 24px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
+	.site-logo {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 8px 18px;
+		background: #14121F;
+		color: #FFFFFF;
+		box-shadow: 4px 4px 0 #F44343;
+		font-family: 'Dela Gothic One', 'Arial Black', sans-serif;
+		font-size: 24px;
+		transform: rotate(-1.5deg);
+	}
+
+	.site-nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.nav-link {
+		padding: 10px 16px;
+		font-weight: 800;
+	}
+
+	.music-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 44px;
+		margin-left: 8px;
+		padding: 6px 16px;
+		background: #4056D6;
+		color: #FFFFFF;
+		border: 3px solid #14121F;
+		box-shadow: 4px 4px 0 #14121F;
+		font-family: inherit;
+		font-size: 16px;
+		font-weight: 800;
+		cursor: pointer;
+	}
+
+	.equalizer {
+		display: inline-flex;
+		align-items: flex-end;
+		gap: 3px;
+		height: 18px;
+	}
+
+	.profile-placeholder {
+		min-height: 60vh;
+	}
+
 	* {
 		box-sizing: border-box;
 	}
@@ -1237,175 +1382,257 @@
 	}
 </style>
 </helmet>
-<div style="--ac:{{accent}}; --hp:{{heroState}}; max-height:{{rootMax}}; width:100%; background:#FFF8EE; color:#14121F; font-family:'M PLUS Rounded 1c', system-ui, sans-serif; font-size:17px; line-height:1.6; overflow:clip">
+<div
+	class="site-shell"
+	style="--ac:{{accent}}; --hp:{{heroState}}; --root-max:{{rootMax}}"
+>
+	<div
+		class="splash"
+		style="--splash-vis:{{splashVis}}"
+	>
+		<div
+			class="splash-door splash-door-left"
+			style="--door-left:{{doorL}}"
+		></div>
+		<div
+			class="splash-door splash-door-right"
+			style="--door-right:{{doorR}}"
+		></div>
+		<div
+			class="splash-content"
+			style="--intro-opacity:{{introOp}}; --intro-scale:{{introScale}}"
+		>
+			<div class="in" style="animation-delay:.2s">
+				<button type="button" class="go pulse enter-button" onClick="{{ enter }}">
+					<span>Get Inside</span>
+					<svg class="door" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#14121F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M5 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"></path>
+						<path d="M3 21h18"></path>
+						<circle cx="13.5" cy="12.5" r="1" fill="#14121F"></circle>
+					</svg>
+				</button>
+			</div>
+		</div>
+	</div>
 
-<div style="--hp:running; position:fixed; inset:0; z-index:100; visibility:{{splashVis}}; transition:visibility 0s linear 1.25s">
-<div style="position:absolute; top:0; bottom:0; left:0; width:50%; background-color:#14121F; border-right:6px solid #F44343; transform:translateX({{doorL}}); transition:transform 1.05s cubic-bezier(.76,0,.24,1) .15s">
-</div>
-<div style="position:absolute; top:0; bottom:0; right:0; width:50%; background-color:#14121F; border-left:6px solid #F44343; transform:translateX({{doorR}}); transition:transform 1.05s cubic-bezier(.76,0,.24,1) .15s">
-</div>
-<div style="position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:24px; text-align:center; color:#FFF8EE; opacity:{{introOp}}; transform:scale({{introScale}}); transition:opacity .5s ease, transform .7s cubic-bezier(.5,0,.8,.3)">
-<div class="in" style="animation-delay:.2s">
-<button type="button" class="go pulse" onClick="{{ enter }}" style="display:inline-flex; align-items:center; gap:14px; min-height:60px; padding:12px 32px; background:{{accent}}; color:#14121F; border:4px solid #FFF8EE; box-shadow:6px 6px 0 #FFF8EE; font-family:'Dela Gothic One','Arial Black',sans-serif; font-size:22px; cursor:pointer">
-<span>Get Inside</span>
-<svg class="door" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#14121F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"></path><path d="M3 21h18"></path><circle cx="13.5" cy="12.5" r="1" fill="#14121F"></circle></svg>
-</button>
-</div>
-</div>
-</div>
+	<div
+		class="main-screen"
+		style="opacity:{{mainOpacity}}; transform:scale({{mainScale}}); filter:blur({{mainBlur}})"
+	>
+		<header id="top" class="site-header">
+			<div class="site-header-inner">
+				<a href="#top" class="logo site-logo" aria-label="Hansumaru">
+					<span style="display:inline-flex" aria-hidden="true">
+						<span class="lt" style="--d:4; color:#FFFFFF">H</span>
+						<span class="lt" style="--d:3; color:#FFFFFF">a</span>
+						<span class="lt" style="--d:2; color:#FFFFFF">n</span>
+						<span class="lt" style="--d:1; color:#FFFFFF">s</span>
+						<span class="lt" style="--d:0; color:#FFFFFF">u</span>
+						<span class="lt" style="--d:1; color:#F44343">m</span>
+						<span class="lt" style="--d:2; color:#F44343">a</span>
+						<span class="lt" style="--d:3; color:#F44343">r</span>
+						<span class="lt" style="--d:4; color:#F44343">u</span>
+					</span>
+				</a>
+				<nav class="site-nav" aria-label="Navigasi utama">
+					<a href="#about" class="nl nav-link">Profil</a>
+					<a href="#projects" class="nl nav-link">Proyek</a>
+					<a href="#contact" class="nl nav-link">Kontak</a>
+					<button
+						type="button"
+						class="btn music-button"
+						onClick="{{ toggleMusic }}"
+						aria-pressed="{{ pressed }}"
+					>
+						<span class="equalizer" aria-hidden="true">
+							<i class="eq" style="animation-delay:0s; animation-play-state:{{eqState}}"></i>
+							<i class="eq" style="animation-delay:-.3s; animation-play-state:{{eqState}}"></i>
+							<i class="eq" style="animation-delay:-.6s; animation-play-state:{{eqState}}"></i>
+							<i class="eq" style="animation-delay:-.15s; animation-play-state:{{eqState}}"></i>
+						</span>
+						<span>{{musicLabel}}</span>
+					</button>
+				</nav>
+			</div>
+		</header>
 
-<div class="main-screen" style="opacity:{{mainOpacity}}; transform:scale({{mainScale}}); filter:blur({{mainBlur}})">
-<header id="top" style="position:sticky; top:0; z-index:10; border-bottom:4px solid #14121F; background:#FFF8EE; box-shadow:0 4px 12px rgba(20,18,31,.06)">
-<div style="max-width:1120px; margin:0 auto; padding:16px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px">
-<a href="#top" class="logo" aria-label="Hansumaru" style="display:flex; align-items:center; gap:12px; font-family:'Dela Gothic One','Arial Black',sans-serif; font-size:24px; background:#14121F; color:#FFFFFF; padding:8px 18px; box-shadow:4px 4px 0 #F44343; transform:rotate(-1.5deg)">
-<span style="display:inline-flex" aria-hidden="true"><span class="lt" style="--d:4; color:#FFFFFF">H</span><span class="lt" style="--d:3; color:#FFFFFF">a</span><span class="lt" style="--d:2; color:#FFFFFF">n</span><span class="lt" style="--d:1; color:#FFFFFF">s</span><span class="lt" style="--d:0; color:#FFFFFF">u</span><span class="lt" style="--d:1; color:#F44343">m</span><span class="lt" style="--d:2; color:#F44343">a</span><span class="lt" style="--d:3; color:#F44343">r</span><span class="lt" style="--d:4; color:#F44343">u</span></span>
-</a>
-<nav style="display:flex; flex-wrap:wrap; gap:8px">
-<a href="#about" class="nl" style="padding:10px 16px; font-weight:800">Profil</a>
-<a href="#projects" class="nl" style="padding:10px 16px; font-weight:800">Proyek</a>
-<a href="#contact" class="nl" style="padding:10px 16px; font-weight:800">Kontak</a>
-<button type="button" class="btn" onClick="{{ toggleMusic }}" aria-pressed="{{ pressed }}" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:6px 16px; margin-left:8px; background:#4056D6; color:#FFFFFF; border:3px solid #14121F; box-shadow:4px 4px 0 #14121F; font-family:inherit; font-size:16px; font-weight:800; cursor:pointer">
-<span aria-hidden="true" style="display:inline-flex; align-items:flex-end; gap:3px; height:18px">
-<i class="eq" style="animation-delay:0s; animation-play-state:{{eqState}}"></i>
-<i class="eq" style="animation-delay:-.3s; animation-play-state:{{eqState}}"></i>
-<i class="eq" style="animation-delay:-.6s; animation-play-state:{{eqState}}"></i>
-<i class="eq" style="animation-delay:-.15s; animation-play-state:{{eqState}}"></i>
-</span>
-<span>{{musicLabel}}</span>
-</button>
-</nav>
-</div>
-</header>
+		<section id="home" class="welcome">
+			<div class="w-art" aria-hidden="true">
+				<img class="w-char" src="./Hansumaru1.png" alt="" width="768" height="768">
+			</div>
+			<div class="w-copy">
+				<p class="w-eyebrow in" style="animation-delay:.1s">
+					<span class="w-rule"></span>
+					Portofolio
+				</p>
+				<h1 class="w-title" aria-label="Hansumaru">
+					<span class="w-line" aria-hidden="true">
+						<i style="animation-delay:.3s">Hansu</i>
+					</span>
+					<span class="w-line r" aria-hidden="true">
+						<i style="animation-delay:.45s">maru</i>
+					</span>
+				</h1>
+				<p class="w-sub in" style="animation-delay:.9s">Halo, selamat datang.</p>
+				<a href="#about" class="w-link in" style="animation-delay:1.05s">
+					<span>Lihat profil</span>
+					<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#14121F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M12 4v15"></path>
+						<path d="m6 13 6 6 6-6"></path>
+					</svg>
+				</a>
+			</div>
+		</section>
 
-<section id="home" class="welcome">
-<div class="w-art" aria-hidden="true">
-<img class="w-char" src="./Hansumaru1.png" alt="" width="768" height="768">
-</div>
-<div class="w-copy">
-<p class="w-eyebrow in" style="animation-delay:.1s"><span class="w-rule"></span>Portofolio</p>
-<h1 class="w-title" aria-label="Hansumaru">
-<span class="w-line" aria-hidden="true"><i style="animation-delay:.3s">Hansu</i></span>
-<span class="w-line r" aria-hidden="true"><i style="animation-delay:.45s">maru</i></span>
-</h1>
-<p class="w-sub in" style="animation-delay:.9s">Halo, selamat datang.</p>
-<a href="#about" class="w-link in" style="animation-delay:1.05s"><span>Lihat profil</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#14121F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"></path><path d="m6 13 6 6 6-6"></path></svg></a>
-</div>
-</section>
+		<section id="about" class="profile-section">
+			<div class="grain" aria-hidden="true"></div>
+			<div class="stage rfl">
+				<div class="disc-wrap" aria-hidden="true">
+					<div class="ring"></div>
+					<div class="disc"></div>
+				</div>
+				<div class="ground" aria-hidden="true"></div>
+				<img
+					class="cutout floaty"
+					src="./HansumaruPP-cut.png"
+					alt="Ilustrasi avatar Hansumaru mengenakan jas putih"
+					width="768"
+					height="768"
+				>
+				<span
+					class="sticker profile-label floaty"
+					style="right:-20%; bottom:8%; background:#FFF8EE; color:#14121F; transform:rotate(6deg)"
+				>
+					ORIGINAL CHARACTER
+				</span>
+			</div>
+			<div class="profile-copy">
+				<h2 class="profile-title rr">Kenalan <span class="mark">dulu</span>!</h2>
+				<p class="profile-description rr">Karakter orisinal yang mewakili saya di internet.</p>
+				<p class="credit rr">Commission By <strong>@Emhap Arnun</strong></p>
+			</div>
+		</section>
 
-<section id="about" class="profile-section">
-<div class="grain" aria-hidden="true"></div>
-<div class="stage rfl">
-<div class="disc-wrap" aria-hidden="true">
-<div class="ring"></div>
-<div class="disc"></div>
-</div>
-<div class="ground" aria-hidden="true"></div>
-<img class="cutout floaty" src="./HansumaruPP-cut.png" alt="Ilustrasi avatar Hansumaru mengenakan jas putih" width="768" height="768">
-<span class="sticker profile-label floaty" style="right:-20%; bottom:8%; background:#FFF8EE; color:#14121F; transform:rotate(6deg)">ORIGINAL CHARACTER</span>
-</div>
-<div class="profile-copy">
-<h2 class="profile-title rr">Kenalan <span class="mark">dulu</span>!</h2>
-<p class="profile-description rr">Karakter orisinal yang mewakili saya di internet.</p>
-<p class="credit rr">Commission By <strong>@Emhap Arnun</strong></p>
-</div>
-</section>
-
-<section id="projects" style="min-height:60vh"></section>
-
-<section id="contact" style="min-height:60vh"></section>
-
-</div>
+		<section id="projects" class="profile-placeholder"></section>
+		<section id="contact" class="profile-placeholder"></section>
+	</div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F44343","options":["#F44343","#536BFF","#FFD23F","#FFF8EE"]},"$preview":{"width":1280,"height":3000}}'>
 class Component extends DCLogic {
-renderVals() {
-const playing = !!(this.state && this.state.playing);
-const musicError = !!(this.state && this.state.musicError);
-const entered = !!(this.state && this.state.entered);
-const musicErrorLabel = window.location.protocol === 'file:'
-? 'Buka lewat server lokal'
-: 'Gagal memutar — coba lagi';
-return {
-accent: this.props.accent ?? '#F44343',
-doorL: entered ? '-100%' : '0%',
-doorR: entered ? '100%' : '0%',
-introOp: entered ? '0' : '1',
-introScale: entered ? '1.3' : '1',
-splashVis: entered ? 'hidden' : 'visible',
-heroState: entered ? 'running' : 'paused',
-rootMax: entered ? 'none' : '100vh',
-mainOpacity: entered ? '1' : '.45',
-mainScale: entered ? '1' : '.97',
-mainBlur: entered ? '0' : '10px',
-enter: () => this.enter(),
-musicLabel: playing ? 'Matikan musik' : musicError ? musicErrorLabel : 'Putar musik',
-pressed: playing ? 'true' : 'false',
-eqState: playing ? 'running' : 'paused',
-toggleMusic: () => this.toggleMusic()
-};
-}
-_resolveMusicSrc() {
-const custom = (this.props && this.props.musicSrc) || (this.state && this.state.musicSrc) || window.HANSUMARU_MUSIC_SRC;
-if (typeof custom === 'string' && custom.trim()) {
-return custom.trim();
-}
-return './hansumaru-music.mp3';
-}
-_getAudio() {
-const customSrc = this._resolveMusicSrc();
-if (this._audio && this._currentMusicSrc !== customSrc) {
-this._audio.pause();
-this._audio = null;
-}
-if (!this._audio) {
-const audio = new Audio();
-audio.preload = 'auto';
-audio.loop = true;
-this._currentMusicSrc = customSrc;
-audio.src = customSrc;
-this._audio = audio;
-}
-return this._audio;
-}
-enter() {
-if (this.state && this.state.entered) return;
-this.setState({ entered: true });
-this.startMusic();
-}
-toggleMusic() {
-const playing = !!(this.state && this.state.playing);
-if (playing) {
-this.stopMusic();
-this.setState({ playing: false });
-} else {
-this.startMusic();
-}
-}
-startMusic() {
-const audio = this._getAudio();
-audio.muted = false;
-audio.volume = 1;
-const p = audio.play();
-if (p && typeof p.then === 'function') {
-p.then(() => {
-if (!audio.paused) {
-this.setState({ playing: true, musicError: false });
-}
-}).catch(error => {
-if (error.name === 'AbortError') return;
-this.setState({ playing: false, musicError: true });
-console.error('Musik Hansumaru gagal diputar:', error);
-});
-} else {
-this.setState({ playing: true, musicError: false });
-}
-}
-stopMusic() {
-if (this._audio) {
-this._audio.pause();
-}
-}
+	renderVals() {
+		const playing = !!(this.state && this.state.playing);
+		const musicError = !!(this.state && this.state.musicError);
+		const entered = !!(this.state && this.state.entered);
+		const musicErrorLabel =
+			window.location.protocol === 'file:'
+				? 'Buka lewat server lokal'
+				: 'Gagal memutar — coba lagi';
+
+		return {
+			accent: this.props.accent ?? '#F44343',
+			doorL: entered ? '-100%' : '0%',
+			doorR: entered ? '100%' : '0%',
+			introOp: entered ? '0' : '1',
+			introScale: entered ? '1.3' : '1',
+			splashVis: entered ? 'hidden' : 'visible',
+			heroState: entered ? 'running' : 'paused',
+			rootMax: entered ? 'none' : '100vh',
+			mainOpacity: entered ? '1' : '.45',
+			mainScale: entered ? '1' : '.97',
+			mainBlur: entered ? '0' : '10px',
+			enter: () => this.enter(),
+			musicLabel: playing
+				? 'Matikan musik'
+				: musicError
+					? musicErrorLabel
+					: 'Putar musik',
+			pressed: playing ? 'true' : 'false',
+			eqState: playing ? 'running' : 'paused',
+			toggleMusic: () => this.toggleMusic()
+		};
+	}
+
+	_resolveMusicSrc() {
+		const custom =
+			(this.props && this.props.musicSrc) ||
+			(this.state && this.state.musicSrc) ||
+			window.HANSUMARU_MUSIC_SRC;
+
+		if (typeof custom === 'string' && custom.trim()) {
+			return custom.trim();
+		}
+
+		return './hansumaru-music.mp3';
+	}
+
+	_getAudio() {
+		const customSrc = this._resolveMusicSrc();
+
+		if (this._audio && this._currentMusicSrc !== customSrc) {
+			this._audio.pause();
+			this._audio = null;
+		}
+
+		if (!this._audio) {
+			const audio = new Audio();
+			audio.preload = 'auto';
+			audio.loop = true;
+			this._currentMusicSrc = customSrc;
+			audio.src = customSrc;
+			this._audio = audio;
+		}
+
+		return this._audio;
+	}
+
+	enter() {
+		if (this.state && this.state.entered) return;
+
+		this.setState({ entered: true });
+		this.startMusic();
+	}
+
+	toggleMusic() {
+		const playing = !!(this.state && this.state.playing);
+
+		if (playing) {
+			this.stopMusic();
+			this.setState({ playing: false });
+		} else {
+			this.startMusic();
+		}
+	}
+
+	startMusic() {
+		const audio = this._getAudio();
+		audio.muted = false;
+		audio.volume = 1;
+		const playback = audio.play();
+
+		if (playback && typeof playback.then === 'function') {
+			playback
+				.then(() => {
+					if (!audio.paused) {
+						this.setState({ playing: true, musicError: false });
+					}
+				})
+				.catch(error => {
+					if (error.name === 'AbortError') return;
+
+					this.setState({ playing: false, musicError: true });
+					console.error('Musik Hansumaru gagal diputar:', error);
+				});
+		} else {
+			this.setState({ playing: true, musicError: false });
+		}
+	}
+
+	stopMusic() {
+		if (this._audio) {
+			this._audio.pause();
+		}
+	}
 }
 </script>
 </body>
